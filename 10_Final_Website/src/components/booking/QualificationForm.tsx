@@ -13,6 +13,7 @@ import {
   PRIVACY_SECTION_IDS,
 } from '@/content/privacy';
 import { useAnalytics } from '@/lib/hooks/useAnalytics';
+import { UTM_KEYS, parseCampaign, storedCampaignRaw } from '@/lib/campaign-memory';
 
 /**
  * The qualification step before the booking page (D47).
@@ -65,7 +66,6 @@ import { useAnalytics } from '@/lib/hooks/useAnalytics';
  * address the server accepts.
  */
 
-const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as const;
 
 /** The server's limits, see the header comment. */
 const NAME_MAX = 120;
@@ -130,10 +130,21 @@ export function QualificationForm() {
   const invalid = params.get('intake') === 'invalid';
   // Only the campaign tags this page arrived with, and only the path (never the
   // query) as the page: the query can carry ad click ids or an email address.
-  const attribution = UTM_KEYS.flatMap((key) => {
+  // When this address carries no tags, fall back to the ones remembered from
+  // the page the visitor landed on earlier in this visit (lib/campaign-memory).
+  const remembered = useSyncExternalStore(subscribeNever, () => storedCampaignRaw('last'), () => '');
+  const fromAddress = UTM_KEYS.flatMap((key) => {
     const value = params.get(key);
     return value ? [[key, value] as const] : [];
   });
+  const stored = parseCampaign(remembered);
+  const attribution =
+    fromAddress.length > 0
+      ? fromAddress
+      : UTM_KEYS.flatMap((key) => {
+          const value = stored[key];
+          return value ? [[key, value] as const] : [];
+        });
 
   useEffect(() => {
     // A page restored from the back/forward cache comes back exactly as it was
@@ -374,8 +385,9 @@ export function QualificationForm() {
             the AI-training choice when it is a published version. */}
         <input type="hidden" name="notice_version" value={PRIVACY_NOTICE_VERSION} />
 
-        {/* Attribution, filled in after hydration from this page's own address.
-            Without JavaScript these are simply absent. */}
+        {/* Attribution, filled in after hydration from this page's own address,
+            or from the tags remembered earlier in this visit. Without
+            JavaScript these are simply absent. */}
         {attribution.map(([key, value]) => (
           <input key={key} type="hidden" name={key} value={value} />
         ))}

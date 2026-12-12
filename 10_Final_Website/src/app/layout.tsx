@@ -16,6 +16,7 @@ import DeferredAtmosphere from '@/components/providers/DeferredAtmosphere';
 import { Navigation } from '@/components/layout/Navigation';
 import { Footer } from '@/components/layout/Footer';
 import SiteAnalytics from '@/components/analytics/SiteAnalytics';
+import CampaignMemory from '@/components/analytics/CampaignMemory';
 
 /**
  * Three weights, not six.
@@ -94,13 +95,17 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'SheetFlow AI — AI automation agency for growing businesses.',
+    default: 'SheetFlow AI — AI-powered growth systems for businesses.',
     template: '%s · SheetFlow AI',
   },
   description:
-    'SheetFlow builds AI automations that capture leads, follow up on WhatsApp, book appointments, and keep your CRM updated — so your business runs itself.',
+    'SheetFlow builds connected growth systems: videos that get you noticed, websites that turn visitors into enquiries, and automation that saves every lead and follows up on time.',
   keywords: [
+    'AI growth systems',
     'AI automation agency',
+    'AI video production for business',
+    'content repurposing and distribution',
+    'lead generation website',
     'WhatsApp automation',
     'lead capture automation',
     'CRM automation',
@@ -113,9 +118,9 @@ export const metadata: Metadata = {
   publisher: 'SheetFlow AI',
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'SheetFlow AI — AI automation agency for growing businesses.',
+    title: 'SheetFlow AI — AI-powered growth systems for businesses.',
     description:
-      'AI automations for lead capture, WhatsApp follow-ups, appointment booking, CRM updates and daily reports — built with businesses of every kind, from manufacturers and real estate to clinics, schools and D2C brands.',
+      'Video and content production, websites, lead capture, WhatsApp and email follow-ups, booking and reporting, connected into one growth system, built for businesses of every kind.',
     url: SITE_URL,
     type: 'website',
     locale: 'en_US',
@@ -123,8 +128,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'SheetFlow AI — AI automation agency for growing businesses.',
-    description: 'We automate the busywork running your business — leads, follow-ups, bookings, CRM, reports.',
+    title: 'SheetFlow AI — AI-powered growth systems for businesses.',
+    description: 'Get seen. Get enquiries. Get back to work. Videos, websites and follow-up systems, connected.',
     site: '@sheetflow51',
     creator: '@sheetflow51',
   },
@@ -174,6 +179,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             /book/confirmed, a booker's name and email. See SiteAnalytics for why it is a client
             component of its own. */}
         <SiteAnalytics />
+        <CampaignMemory />
       </body>
     </html>
   );
