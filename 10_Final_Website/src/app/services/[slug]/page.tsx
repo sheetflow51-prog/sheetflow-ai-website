@@ -9,6 +9,8 @@ import { Button } from '@/components/ui/Button';
 import { SectionHandoff } from '@/components/signature/SectionHandoff';
 import { Brackets } from '@/components/signature/Brackets';
 import { getService, services, type ServicePage } from '@/content/services';
+import { proofForService } from '@/content/service-proof';
+import { DashboardStories } from '@/components/sections/DashboardStories';
 import { serviceGraph } from '@/lib/structured-data';
 
 /**
@@ -76,6 +78,7 @@ export default async function ServiceDetailPage({
   const { slug } = await params;
   const service = getService(slug);
   if (!service) notFound();
+  const proof = proofForService(service.slug);
 
   const related = service.related
     .map((s) => getService(s))
@@ -191,6 +194,30 @@ export default async function ServiceDetailPage({
       </section>
 
       <SectionHandoff />
+
+      {/* Real interfaces from builds already published on /work (redacted,
+          each labelled with where its data came from). Services without a
+          matching real build show nothing here rather than an illustration. */}
+      {proof.length > 0 && (
+        <>
+          <section className="section" aria-labelledby="proof-heading">
+            <div className="container-edge">
+              <h2 id="proof-heading" className="headline-section text-fade text-balance max-w-3xl">
+                See it in a real build.
+              </h2>
+              <p className="mt-5 max-w-2xl text-[16px] leading-relaxed text-ink-200 text-pretty">
+                Screens from systems we have built. Names, numbers and anything that could identify a
+                business or a person were removed before capture.
+              </p>
+              <div className="mt-12">
+                <DashboardStories stories={proof} headingId="proof-heading" />
+              </div>
+            </div>
+          </section>
+
+          <SectionHandoff />
+        </>
+      )}
 
       {/* Video production has no integrations to list: publishing platforms are
           destinations, not systems SheetFlow connects. */}
