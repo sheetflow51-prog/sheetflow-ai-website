@@ -180,7 +180,7 @@ export function Hero() {
         <motion.div initial="hidden" animate="show" variants={reveal} custom={0}>
           <Badge variant="ai" className="mb-7">
             <Sparkles className="h-3 w-3" strokeWidth={2.4} aria-hidden="true" />
-            AI Automation Agency
+            AI-Powered Growth Systems
           </Badge>
         </motion.div>
 
@@ -191,8 +191,8 @@ export function Hero() {
           variants={reveal}
           custom={1}
         >
-          We automate the busywork{' '}
-          <span className="text-accent-gradient text-glow">running your business.</span>
+          Get seen. Get enquiries.{' '}
+          <span className="text-accent-gradient text-glow">Get back to work.</span>
         </motion.h1>
 
         <motion.p
@@ -202,9 +202,9 @@ export function Hero() {
           variants={reveal}
           custom={2}
         >
-          SheetFlow builds AI systems that capture leads, follow up on WhatsApp, book
-          appointments, and keep your CRM updated — so you stop losing customers to
-          slow replies and forgotten tasks.
+          We make videos that get your business noticed, websites that turn visitors into
+          enquiries, and systems that save every lead and follow up on time. SheetFlow
+          connects it all, so you can focus on running your business.
         </motion.p>
 
         <motion.div

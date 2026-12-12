@@ -1,6 +1,7 @@
 import { Hero } from '@/components/sections/Hero';
 import { CapabilityTicker } from '@/components/sections/CapabilityTicker';
-import { TransformationScene } from '@/components/sections/TransformationScene';
+import { ServicesOverview } from '@/components/sections/ServicesOverview';
+import { CompareWays } from '@/components/sections/CompareWays';
 import { AutomationUniverse } from '@/components/sections/AutomationUniverse';
 import { AIInfrastructure } from '@/components/sections/AIInfrastructure';
 import { WorkflowPipeline } from '@/components/sections/WorkflowPipeline';
@@ -85,7 +86,8 @@ export default function HomePage() {
 
       <Hero />
       <CapabilityTicker />
-      <TransformationScene />
+      <ServicesOverview />
+      <CompareWays />
 
       <AutomationUniverse />
       <AIInfrastructure />

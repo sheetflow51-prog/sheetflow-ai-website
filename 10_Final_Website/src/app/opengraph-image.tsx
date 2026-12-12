@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og';
 import { BRAND_MARK_DATA_URI } from '@/lib/brand-mark';
 
 export const runtime = 'edge';
-export const alt = 'SheetFlow AI — AI automation agency for growing businesses.';
+export const alt = 'SheetFlow AI — AI-powered growth systems for businesses.';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
