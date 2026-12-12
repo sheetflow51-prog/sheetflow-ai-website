@@ -20,14 +20,14 @@ import { servicesIndexGraph } from '@/lib/structured-data';
  */
 
 export const metadata: Metadata = {
-  title: 'AI automation services',
+  title: 'Growth system services',
   description:
-    'Lead capture, WhatsApp follow-ups, appointment booking and CRM automation — built inside the tools your business already runs, and owned by you.',
+    'AI video and content, websites, lead generation and automation (lead capture, WhatsApp follow-ups, booking and CRM), built inside the tools your business already runs, and owned by you.',
   alternates: { canonical: '/services' },
   openGraph: {
-    title: 'AI automation services · SheetFlow AI',
+    title: 'Growth system services · SheetFlow AI',
     description:
-      'Lead capture, WhatsApp follow-ups, appointment booking and CRM automation — built inside the tools your business already runs.',
+      'AI video and content, websites, lead generation and automation, connected into one growth system and built inside the tools your business already runs.',
     url: '/services',
     type: 'website',
   },
@@ -50,12 +50,12 @@ export default function ServicesIndexPage() {
           <div className="max-w-4xl">
             <span className="kicker">Services</span>
             <h1 id="services-heading" className="headline-cinematic text-fade text-balance mt-5">
-              The busywork, handed over.
+              Everything your growth needs, connected.
             </h1>
             <p className="mt-7 max-w-2xl text-[17px] leading-relaxed text-ink-200 text-pretty md:text-[19px]">
-              Each of these is a system built inside the accounts you already own — your CRM,
-              your calendar, your messaging tools. They are usually built together, and each
-              one works on its own.
+              The first six are the growth services; the rest are the automation building blocks
+              they are made of. Everything is built inside the accounts you already own, so each
+              part works on its own and connects to the others when you are ready.
             </p>
           </div>
 

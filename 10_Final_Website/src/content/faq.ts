@@ -42,7 +42,7 @@ export const faqs: FaqEntry[] = [
     id: 'faq-what-is-sheetflow',
     question: 'What does SheetFlow actually do?',
     answer:
-      'SheetFlow is an AI automation agency. We build the systems that run the repetitive parts of a business: capturing new leads, replying and qualifying them on WhatsApp, booking appointments into your calendar, keeping your CRM up to date, chasing unpaid invoices, and sending you a daily summary of what happened. The work is delivered as automations connected to the tools you already use, not as another dashboard to log into.',
+      'SheetFlow is an AI-powered growth systems company. We make videos and content that get a business noticed, build websites that turn visitors into enquiries, and build the systems that run the repetitive parts of the business: capturing new leads, replying and qualifying them on WhatsApp, booking appointments into your calendar, keeping your CRM up to date, chasing unpaid invoices, and sending you a daily summary of what happened. The work is delivered as automations connected to the tools you already use, not as another dashboard to log into.',
   },
   {
     id: 'faq-who-is-it-for',
@@ -60,7 +60,7 @@ export const faqs: FaqEntry[] = [
     id: 'faq-integrations',
     question: 'Which tools does SheetFlow integrate with?',
     answer:
-      'SheetFlow connects to the tools most small businesses already run: WhatsApp, Gmail, Slack and Telegram for messaging; Google Calendar and Calendly for scheduling; Google Workspace for mail, calendars and documents; HubSpot, Pipedrive and GoHighLevel for CRM; Microsoft Excel, Airtable, Notion and Google Sheets for records — Excel first, because almost every Indian business already has it and it needs no Google Workspace subscription; Stripe and QuickBooks for payments and invoicing; Make and n8n for orchestration; Supabase and AWS for data and hosting; and NotebookLM for working from your own documents. Anything with an API or a webhook can be connected.',
+      'SheetFlow connects to the tools most small businesses already run: WhatsApp, Gmail, Slack and Telegram for messaging; Google Calendar, Cal.com and Calendly for scheduling; Google Workspace for mail, calendars and documents; HubSpot, Pipedrive and GoHighLevel for CRM; Microsoft Excel, Airtable, Notion and Google Sheets for records — Excel first, because almost every Indian business already has it and it needs no Google Workspace subscription; Stripe and QuickBooks for payments and invoicing; Make and n8n for orchestration; Supabase and AWS for data and hosting; and NotebookLM for working from your own documents. Anything with an API or a webhook can be connected.',
   },
   {
     id: 'faq-replace-my-team',

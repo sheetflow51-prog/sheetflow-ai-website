@@ -50,6 +50,42 @@ type Node = Record<string, unknown>;
  */
 const OFFER_CATALOGUE = [
   {
+    name: 'AI Video & Creative Production',
+    description:
+      'Founder films, promotional and product videos, Reels and Shorts, made with AI-assisted production and human direction.',
+    serviceType: 'AI-assisted video production',
+  },
+  {
+    name: 'AI Automation',
+    description:
+      'Lead capture, CRM updates and approved WhatsApp and email follow-ups, built in the tools a business already owns.',
+    serviceType: 'Business process automation',
+  },
+  {
+    name: 'Content Growth & Distribution',
+    description:
+      'A content plan, a calendar and videos repurposed for every platform, with every post approved before it goes out.',
+    serviceType: 'Content operations and social media distribution',
+  },
+  {
+    name: 'Website & Digital Presence',
+    description:
+      'Fast business websites and landing pages that save every enquiry and connect to booking.',
+    serviceType: 'Website design and development',
+  },
+  {
+    name: 'Lead Generation & Sales Systems',
+    description:
+      'Prospect research, one lead pipeline, transparent qualification, scheduled follow-up and founder handoff.',
+    serviceType: 'Lead generation and sales pipeline automation',
+  },
+  {
+    name: 'End-to-End Growth Systems',
+    description:
+      'Content, website, enquiry capture, follow-up and booking connected into one system.',
+    serviceType: 'Connected growth system design',
+  },
+  {
     name: 'Missed Lead Alerts',
     description:
       'Instant notifications the moment a lead comes in — so nothing waits 24 hours for a reply.',
@@ -102,7 +138,7 @@ export const organizationNode: Node = {
   // square nor large enough.
   logo: `${SITE_URL}/brand/raster/lockup-512.png`,
   description:
-    'AI automation agency for growing businesses — lead capture, WhatsApp follow-ups, appointment booking, CRM and reporting automation.',
+    'AI-powered growth systems for businesses: video and content production, websites, lead capture, CRM and WhatsApp automation, follow-ups and booking, connected into one system.',
   sameAs: [
     'https://x.com/sheetflow51',
     'https://www.instagram.com/sheetflow51',
@@ -147,6 +183,11 @@ export const organizationNode: Node = {
     'n8n workflow orchestration',
     'Lead qualification automation',
     'CRM data synchronisation',
+    'AI-assisted video production',
+    'Video repurposing for Reels and Shorts',
+    'Content calendars and social media distribution',
+    'Lead generation websites and landing pages',
+    'Sales pipeline automation',
   ],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
@@ -237,7 +278,7 @@ export function homeGraph(): Node[] {
     '@type': 'WebPage',
     '@id': `${SITE_URL}/#webpage`,
     url: SITE_URL,
-    name: 'SheetFlow AI — AI automation agency for growing businesses.',
+    name: 'SheetFlow AI — AI-powered growth systems for businesses.',
     isPartOf: { '@id': SITE_ID },
     about: { '@id': ORG_ID },
     primaryImageOfPage: `${SITE_URL}/brand/raster/lockup-512.png`,

@@ -192,33 +192,39 @@ export default async function ServiceDetailPage({
 
       <SectionHandoff />
 
-      <section className="section" aria-labelledby="integrations-heading">
-        <div className="container-edge">
-          <h2
-            id="integrations-heading"
-            className="headline-section text-fade text-balance max-w-3xl"
-          >
-            Built into the tools you already run.
-          </h2>
-          <p className="mt-5 max-w-2xl text-[16px] leading-relaxed text-ink-300 text-pretty">
-            Everything is built inside your own accounts. If we stop working together, the
-            systems keep running and you retain full access to them.
-          </p>
-          <ul className="mt-10 flex flex-wrap gap-2">
-            {service.integrations.map((tool) => (
-              <li
-                key={tool}
-                className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2 text-[13px] text-ink-200"
-              >
-                <Check className="h-3.5 w-3.5 text-accent-bright/80" strokeWidth={2.5} aria-hidden="true" />
-                {tool}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {/* Video production has no integrations to list: publishing platforms are
+          destinations, not systems SheetFlow connects. */}
+      {service.integrations.length > 0 && (
+        <>
+        <section className="section" aria-labelledby="integrations-heading">
+          <div className="container-edge">
+            <h2
+              id="integrations-heading"
+              className="headline-section text-fade text-balance max-w-3xl"
+            >
+              Built into the tools you already run.
+            </h2>
+            <p className="mt-5 max-w-2xl text-[16px] leading-relaxed text-ink-300 text-pretty">
+              Everything is built inside your own accounts. If we stop working together, the
+              systems keep running and you retain full access to them.
+            </p>
+            <ul className="mt-10 flex flex-wrap gap-2">
+              {service.integrations.map((tool) => (
+                <li
+                  key={tool}
+                  className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2 text-[13px] text-ink-200"
+                >
+                  <Check className="h-3.5 w-3.5 text-accent-bright/80" strokeWidth={2.5} aria-hidden="true" />
+                  {tool}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
-      <SectionHandoff />
+        <SectionHandoff />
+        </>
+      )}
 
       {/* Same native <details> pattern as the homepage FAQ, for the same
           reasons: the answers ship in the HTML whether or not the panel is

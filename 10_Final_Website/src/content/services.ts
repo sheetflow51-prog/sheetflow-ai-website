@@ -48,6 +48,8 @@
  * making a claim about SheetFlow's results.
  */
 
+import { growthServices } from './growth-services';
+
 export interface ServiceStep {
   title: string;
   detail: string;
@@ -89,7 +91,8 @@ export interface ServicePage {
   related: string[];
 }
 
-export const services: ServicePage[] = [
+/** The automation services that shipped first (Phase G). */
+const automationServices: ServicePage[] = [
   {
     slug: 'lead-capture',
     name: 'Missed Lead Alerts',
@@ -465,6 +468,13 @@ export const services: ServicePage[] = [
     related: ['business-reports', 'crm-automation'],
   },
 ];
+
+/**
+ * Every service page, growth services first: the order the founder set on
+ * 2026-12-12 (video, automation, content, websites, leads, end-to-end), then
+ * the automation building blocks they are made of.
+ */
+export const services: ServicePage[] = [...growthServices, ...automationServices];
 
 export const serviceSlugs = services.map((s) => s.slug);
 
