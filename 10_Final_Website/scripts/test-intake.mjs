@@ -245,7 +245,11 @@ test('FORM: still 303 to the booking link when n8n is down or not configured', a
     const { res, lines } = await run(formPost(), opts);
     assert.equal(res.status, 303, outcome);
     assert.equal(res.headers.get('location'), expectedCalUrl(), outcome);
-    assert.deepEqual(lines, [`[intake] outcome=${outcome} lead=${LEAD}`]);
+    // With no fallback configured, the miss is logged as such (no silent loss).
+    assert.deepEqual(lines, [
+      `[intake] outcome=${outcome} lead=${LEAD}`,
+      `[intake] outcome=fallback_not_configured lead=${LEAD}`,
+    ]);
   }
 });
 
@@ -1131,7 +1135,8 @@ test('logs carry an outcome and a lead id only, never personal data, URLs or sec
     lines.push(...result.lines);
     responses.push(result.res);
   }
-  assert.equal(lines.length, scenarios.length, 'exactly one line per request');
+  // One line per request, plus one fallback line for each of the two failed forwards.
+  assert.equal(lines.length, scenarios.length + 2, 'one line per request, plus the fallback line after a failed forward');
   const leaks = [
     'Priya', 'Sharma', 'priya@', 'example.test', 'WhatsApp', 'Real estate', 'Invoices', 'Secret Sector',
     IP, UA, SECRET, 'cal.com', 'calendly', 'tunnel', 'sheetflow.click', 'evil', 'spam', 'http',
@@ -1241,4 +1246,136 @@ test('the /book form posts here natively, with the field names and limits this s
   assert.match(trap, /tabIndex=\{-1\}/);
   assert.match(trap, /autoComplete="off"/);
   assert.match(trap, /Leave this field empty/);
+});
+
+
+// ---------------------------------------------------------------------------
+// Fallback store (2026-12-13): a failed forward lands in the CRM's fallback tab.
+// ---------------------------------------------------------------------------
+
+import { generateKeyPairSync, createVerify } from 'node:crypto';
+import {
+  readFallbackTarget,
+  storeInFallback,
+  buildAssertion,
+  clearFallbackTokenCache,
+  GOOGLE_TOKEN_URL,
+} from '../src/lib/intake-fallback.ts';
+
+const FB_KEYS = generateKeyPairSync('rsa', {
+  modulusLength: 2048,
+  privateKeyEncoding: { type: 'pkcs8', format: 'pem' },
+  publicKeyEncoding: { type: 'spki', format: 'pem' },
+});
+const FB_EMAIL = 'site-fallback@sheetflow-test.iam.gserviceaccount.com';
+const FB_SHEET = 'TESTsheetId_0123456789abcdefghij';
+const FB_ENV = {
+  SF_FALLBACK_SA_JSON_B64: Buffer.from(
+    JSON.stringify({ type: 'service_account', client_email: FB_EMAIL, private_key: FB_KEYS.privateKey }),
+  ).toString('base64'),
+  SF_FALLBACK_SHEET_ID: FB_SHEET,
+};
+
+/** Routes by URL: SF-I1 answers `intakeStatus`, Google answers token/append. */
+function routedFetch({ intakeStatus = 503, tokenStatus = 200, appendStatus = 200, appendError } = {}) {
+  const calls = [];
+  const fn = async (url, init) => {
+    calls.push({ url: String(url), init });
+    if (String(url) === GOOGLE_TOKEN_URL) {
+      return new Response(JSON.stringify({ access_token: 'ya29.test-token', expires_in: 3600 }), {
+        status: tokenStatus,
+        headers: { 'content-type': 'application/json' },
+      });
+    }
+    if (String(url).startsWith('https://sheets.googleapis.com/')) {
+      if (appendError) throw appendError;
+      return new Response('{}', { status: appendStatus });
+    }
+    return new Response('{}', { status: intakeStatus });
+  };
+  return { fn, calls };
+}
+
+test('fallback: target needs a valid key file and sheet id, else it is off', () => {
+  assert.equal(readFallbackTarget({}), null);
+  assert.equal(readFallbackTarget({ ...FB_ENV, SF_FALLBACK_SHEET_ID: 'short' }), null);
+  assert.equal(readFallbackTarget({ ...FB_ENV, SF_FALLBACK_SA_JSON_B64: 'not-base64-json' }), null);
+  const wrongEmail = Buffer.from(JSON.stringify({ client_email: 'me@gmail.com', private_key: FB_KEYS.privateKey })).toString('base64');
+  assert.equal(readFallbackTarget({ ...FB_ENV, SF_FALLBACK_SA_JSON_B64: wrongEmail }), null);
+  assert.equal(readFallbackTarget({ ...FB_ENV, SF_FALLBACK_TAB: 'bad!tab' }), null);
+  const t = readFallbackTarget(FB_ENV);
+  assert.equal(t.clientEmail, FB_EMAIL);
+  assert.equal(t.tab, 'Intake_Fallback');
+});
+
+test('fallback: the JWT assertion is RS256-signed for the spreadsheets scope', () => {
+  const t = readFallbackTarget(FB_ENV);
+  const jwt = buildAssertion(t, Date.parse('2026-12-13T00:00:00Z'));
+  const [h, c, sig] = jwt.split('.');
+  const verify = createVerify('RSA-SHA256');
+  verify.update(`${h}.${c}`);
+  assert.ok(verify.verify(FB_KEYS.publicKey, Buffer.from(sig, 'base64url')));
+  const claims = JSON.parse(Buffer.from(c, 'base64url').toString());
+  assert.equal(claims.iss, FB_EMAIL);
+  assert.equal(claims.aud, GOOGLE_TOKEN_URL);
+  assert.equal(claims.scope, 'https://www.googleapis.com/auth/spreadsheets');
+  assert.equal(claims.exp - claims.iat, 3600);
+});
+
+test('fallback: a failed forward is stored in the fallback tab and counts as captured', async () => {
+  clearFallbackTokenCache();
+  const stub = routedFetch({ intakeStatus: 404 });
+  const { res, lines } = await run(jsonPost(FIELDS), { env: { ...ENV, ...FB_ENV }, fetchStub: stub });
+  const body = await res.json();
+  assert.equal(body.captured, true);
+  assert.deepEqual(lines, [`[intake] outcome=upstream_404 lead=${LEAD}`, `[intake] outcome=fallback_stored lead=${LEAD}`]);
+  const append = stub.calls.find((c) => c.url.startsWith('https://sheets.googleapis.com/'));
+  assert.ok(append.url.includes(`/spreadsheets/${FB_SHEET}/values/Intake_Fallback!A%3AD:append`));
+  assert.ok(append.url.includes('valueInputOption=RAW'));
+  assert.equal(append.init.headers.authorization, 'Bearer ya29.test-token');
+  const row = JSON.parse(append.init.body).values[0];
+  assert.equal(row[1], LEAD);
+  assert.equal(row[2], 'pending_replay');
+  assert.equal(JSON.parse(row[3]).leadId, LEAD);
+  // The key never travels: only the signed assertion goes to the token endpoint.
+  const tokenCall = stub.calls.find((c) => c.url === GOOGLE_TOKEN_URL);
+  assert.ok(!tokenCall.init.body.includes('PRIVATE'));
+});
+
+test('fallback: a successful forward never touches the fallback', async () => {
+  clearFallbackTokenCache();
+  const stub = routedFetch({ intakeStatus: 200 });
+  const { lines } = await run(formPost(), { env: { ...ENV, ...FB_ENV }, fetchStub: stub });
+  assert.deepEqual(lines, [`[intake] outcome=forwarded lead=${LEAD}`]);
+  assert.equal(stub.calls.length, 1);
+});
+
+test('fallback: failures are reported, the visitor still gets the booking page', async () => {
+  const timeout = Object.assign(new Error('t'), { name: 'TimeoutError' });
+  const cases = [
+    [{ tokenStatus: 400 }, 'fallback_auth_400', false],
+    [{ appendStatus: 403 }, 'fallback_upstream_403', true],
+    [{ appendError: timeout }, 'fallback_timeout', true],
+  ];
+  for (const [opts, outcome] of cases) {
+    clearFallbackTokenCache();
+    const stub = routedFetch({ intakeStatus: 500, ...opts });
+    const { res, lines } = await run(jsonPost(FIELDS), { env: { ...ENV, ...FB_ENV }, fetchStub: stub });
+    const body = await res.json();
+    assert.equal(res.status, 200, outcome);
+    assert.equal(body.captured, false, outcome);
+    assert.ok(body.bookingUrl, outcome);
+    assert.deepEqual(lines, [`[intake] outcome=upstream_500 lead=${LEAD}`, `[intake] outcome=${outcome} lead=${LEAD}`]);
+  }
+});
+
+test('fallback: the access token is reused while valid', async () => {
+  clearFallbackTokenCache();
+  const t = readFallbackTarget(FB_ENV);
+  const stub = routedFetch();
+  const envelope = { leadId: 'L1', occurredAt: '2026-12-13T00:00:00.000Z' };
+  const now = () => new Date('2026-12-13T00:00:00Z');
+  assert.equal((await storeInFallback(t, envelope, { fetch: stub.fn, timeoutMs: 1000, now })).ok, true);
+  assert.equal((await storeInFallback(t, envelope, { fetch: stub.fn, timeoutMs: 1000, now })).ok, true);
+  assert.equal(stub.calls.filter((c) => c.url === GOOGLE_TOKEN_URL).length, 1);
 });

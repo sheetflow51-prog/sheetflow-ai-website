@@ -9,6 +9,7 @@ import {
   type EnvelopeHeader,
 } from './sf-intake.ts';
 import { readCalBookingUrl } from './cal-booking-url.ts';
+import { readFallbackTarget, storeInFallback } from './intake-fallback.ts';
 
 // Re-exported so callers and tests keep one import site for the intake flow;
 // the check itself lives on its own so the privacy guard can share it.
@@ -71,6 +72,11 @@ export { readCalBookingUrl };
 
 export const MAX_INTAKE_BODY_BYTES = 16 * 1024;
 export const INTAKE_FORWARD_TIMEOUT_MS = 6000;
+/**
+ * Per request to Google (token, then append) when the forward failed. Two
+ * requests at most, so forward + fallback stay inside the route's 15 s limit.
+ */
+export const INTAKE_FALLBACK_TIMEOUT_MS = 3500;
 export const LEAD_SOURCE = 'site:/book';
 /** The Cal.com URL-metadata key that carries the lead id into the booking webhook. */
 export const LEAD_METADATA_KEY = 'sf_lead_id';
@@ -823,6 +829,24 @@ export async function handleIntake(request: Request, deps: IntakeDeps): Promise<
     : { ok: false, outcome: 'not_configured' };
   say(forward.outcome, leadId);
 
+  // SF-I1 did not take it (n8n asleep, tunnel down, workflow unpublished): keep
+  // the lead in the fallback tab of the same CRM instead of only logging a miss.
+  let captured = forward.ok;
+  if (!forward.ok) {
+    const fallback = readFallbackTarget(deps.env);
+    if (fallback) {
+      const stored = await storeInFallback(fallback, envelope, {
+        fetch: deps.fetch,
+        timeoutMs: INTAKE_FALLBACK_TIMEOUT_MS,
+        now,
+      });
+      say(stored.outcome, leadId);
+      captured = stored.ok;
+    } else {
+      say('fallback_not_configured', leadId);
+    }
+  }
+
   const url = bookingUrl(leadId);
-  return jsonMode ? json(200, { ok: true, leadId, captured: forward.ok, bookingUrl: url }) : seeOther(url);
+  return jsonMode ? json(200, { ok: true, leadId, captured, bookingUrl: url }) : seeOther(url);
 }
