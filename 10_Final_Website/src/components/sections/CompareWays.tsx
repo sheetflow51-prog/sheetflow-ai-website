@@ -1,5 +1,5 @@
-import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { Button } from '@/components/ui/Button';
 import { Chapter } from '@/components/vos';
 import { beat } from '@/content/narrative';
 
@@ -318,12 +318,12 @@ export function CompareWays() {
           off your plate; you still make the decisions.
         </p>
         <div className="cw-close-ctas">
-          <Link href="/book" className="cw-cta cw-cta--primary">
+          <Button variant="primary" size="lg" href="/book">
             Book your free 20-minute session
-          </Link>
-          <Link href="/services/growth-systems" className="cw-cta">
+          </Button>
+          <Button variant="secondary" size="lg" href="/services/growth-systems">
             See how a growth system works
-          </Link>
+          </Button>
         </div>
       </div>
     </Chapter>
