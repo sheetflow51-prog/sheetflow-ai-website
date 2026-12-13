@@ -4,7 +4,7 @@ import { ServicesOverview } from '@/components/sections/ServicesOverview';
 import { CompareWays } from '@/components/sections/CompareWays';
 import { AutomationUniverse } from '@/components/sections/AutomationUniverse';
 import { AIInfrastructure } from '@/components/sections/AIInfrastructure';
-import { WorkflowPipeline } from '@/components/sections/WorkflowPipeline';
+import { EnquiryStory } from '@/components/sections/EnquiryStory';
 import { CaseStudy } from '@/components/sections/CaseStudy';
 import { DigitalCraft } from '@/components/sections/DigitalCraft';
 import { AIDashboard } from '@/components/sections/AIDashboard';
@@ -91,7 +91,7 @@ export default function HomePage() {
 
       <AutomationUniverse />
       <AIInfrastructure />
-      <WorkflowPipeline />
+      <EnquiryStory />
 
       {/* Narrowed here, on the server, and kept that way now the section is no
           longer a client component: `/work`'s corpus is 100 kB of prose and

@@ -5785,3 +5785,98 @@
     }
   }
 }
+
+/* How it works: one enquiry's night (EnquiryStory, 2026-12-13).
+   Default = the finished storyboard (no JS, reduced motion). `.es-live` is
+   added only when GSAP pins and scrubs the stage. The SVG draws its own
+   colours, so it reads the same in Light and Dark. */
+@layer components {
+  .es { margin-top: 3rem; }
+  .es-pin { display: grid; gap: 1.25rem; }
+  .es-frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    aspect-ratio: 1200 / 640;
+    box-shadow: 0 30px 80px -30px rgb(15 23 42 / 0.45), 0 0 0 1px rgb(var(--c-ink-500) / 0.18);
+  }
+  .es-svg { display: block; width: 100%; height: 100%; }
+
+  .es-enq-label { font: 600 15px var(--font-sans), system-ui, sans-serif; fill: #fff; }
+  .es-zz { font: 700 30px var(--font-display), serif; fill: #c7d2fe; }
+  .es-zz--small { font-size: 22px; }
+  .es-crm-title { font: 600 12px var(--font-sans), system-ui, sans-serif; fill: #475569; }
+  .es-cal-title { font: 700 15px var(--font-sans), system-ui, sans-serif; fill: #fff; }
+  .es-note-title { font: 700 17px var(--font-sans), system-ui, sans-serif; fill: #0f1117; }
+  .es-note-sub { font: 500 13px var(--font-sans), system-ui, sans-serif; fill: #475569; }
+
+  .es-floor { fill: rgb(30 37 80 / 0.55); }
+  .es-desk { fill: #8b5e3c; }
+  .es-phone-screen { fill: #2563eb; }
+  .es-crm-shadow { fill: rgb(15 23 42 / 0.16); }
+  .es-crm-row { fill: rgb(37 99 235 / 0.16); stroke: #2563eb; stroke-width: 2; }
+  .es-cal-slot { fill: #eef2f7; }
+  .es-cal-slot--booked { fill: #d97706; }
+  .es-enq-grey { fill: #9ca3af; opacity: 0; visibility: hidden; }
+
+  /* The storyboard (final, morning) state: night-only parts are hidden. */
+  .es:not(.es-live) .es-moon,
+  .es:not(.es-live) .es-stars,
+  .es:not(.es-live) .es-owner-asleep,
+  .es:not(.es-live) .es-clock,
+  .es:not(.es-live) .es-enq-pos:not([data-id='wa']) { visibility: hidden; }
+
+  .es-caps {
+    display: grid;
+    gap: 1rem 2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  @media (min-width: 768px) { .es-caps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .es-cap { display: grid; gap: 0.35rem; }
+  .es-cap-time {
+    font: 500 12px var(--font-mono), monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgb(var(--color-accent-bright) / 0.85);
+  }
+  .es-cap-text {
+    font-family: var(--font-display), serif;
+    font-size: clamp(1.05rem, 0.9rem + 0.6vw, 1.45rem);
+    line-height: 1.3;
+    color: rgb(var(--c-ink-50));
+    text-wrap: balance;
+  }
+  .es-note-line { font-size: 13px; color: rgb(var(--c-ink-400)); max-width: 46rem; }
+  .es-live .es-note-line { max-width: none; }
+
+  /* Live: one pinned viewport, one caption at a time (GSAP drives autoAlpha). */
+  .es-live .es-pin {
+    height: 100svh;
+    align-content: center;
+    padding-block: 5.5rem 1.5rem;
+  }
+  .es-live .es-frame,
+  .es-live .es-caps,
+  .es-live .es-note-line {
+    width: min(100%, calc(60svh * 1200 / 640));
+    justify-self: center;
+  }
+  .es-live .es-caps { display: block; position: relative; min-height: 5.5rem; }
+  .es-live .es-cap { position: absolute; inset: 0 0 auto 0; }
+  .es-live .es-enq-bob {
+    animation: es-bob 3.2s ease-in-out infinite;
+    transform-box: fill-box;
+  }
+  .es-live .es-enq--web .es-enq-bob { animation-delay: -0.8s; }
+  .es-live .es-enq--ig .es-enq-bob { animation-delay: -1.6s; }
+  .es-live .es-enq--call .es-enq-bob { animation-delay: -2.4s; }
+  @keyframes es-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .es-live .es-enq-bob { animation: none; }
+  }
+}
