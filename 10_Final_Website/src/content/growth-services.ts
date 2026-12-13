@@ -136,7 +136,7 @@ export const growthServices: ServicePage[] = [
         id: 'faq-automation-receptionist',
         question: 'How does an AI receptionist work?',
         answer:
-          'An AI receptionist answers a call or chat, says it is an AI, collects the reason and a callback time, saves it to your CRM and alerts you. We scope it as a custom build after a discovery session rather than sell it off the shelf, because the right setup depends on your phone system and your rules.',
+          'An AI receptionist answers a call or chat, says it is an AI, collects the reason and a callback time, saves it to your CRM and alerts you. This is a custom development project, not a ready-made product: we have not yet delivered one to a client, so we scope it after a discovery session and build it around your phone system and your rules.',
       },
     ],
     related: ['lead-capture', 'whatsapp-automation'],
