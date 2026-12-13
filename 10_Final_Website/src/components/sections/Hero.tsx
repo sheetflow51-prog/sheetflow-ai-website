@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { Sparkles } from 'lucide-react';
@@ -13,16 +13,6 @@ import { useAnalytics } from '@/lib/hooks/useAnalytics';
 import { prefersReducedMotion } from '@/lib/utils';
 import { EASE } from '@/lib/motion';
 import { publishedTrustLogos } from '@/content/proof';
-
-const reveal = {
-  hidden: { opacity: 0, y: 32, filter: 'blur(8px)' },
-  show: (i: number = 0) => ({
-    opacity: 1,
-    y: 0,
-    filter: 'blur(0px)',
-    transition: { duration: 0.9, ease: EASE, delay: 0.2 + i * 0.12 },
-  }),
-};
 
 export function Hero() {
   const { track } = useAnalytics();
@@ -177,43 +167,25 @@ export function Hero() {
       />
 
       <div className="container-edge relative z-10 mx-auto flex flex-col items-center text-center">
-        <motion.div initial="hidden" animate="show" variants={reveal} custom={0}>
+        <div className="hero-rise" style={{ '--i': 0 } as CSSProperties}>
           <Badge variant="ai" className="mb-7">
             <Sparkles className="h-3 w-3" strokeWidth={2.4} aria-hidden="true" />
             AI-Powered Growth Systems
           </Badge>
-        </motion.div>
+        </div>
 
-        <motion.h1
-          className="headline-monument text-fade text-balance max-w-[20ch]"
-          initial="hidden"
-          animate="show"
-          variants={reveal}
-          custom={1}
-        >
+        <h1 className="hero-rise headline-monument text-fade text-balance max-w-[20ch]" style={{ '--i': 1 } as CSSProperties}>
           Get seen. Get enquiries.{' '}
           <span className="text-accent-gradient text-glow">Get back to work.</span>
-        </motion.h1>
+        </h1>
 
-        <motion.p
-          className="mx-auto mt-6 max-w-2xl text-balance text-[17px] leading-[1.55] text-ink-200 [text-shadow:0_2px_16px_rgb(var(--color-void) / 0.85)] md:mt-7 md:text-xl"
-          initial="hidden"
-          animate="show"
-          variants={reveal}
-          custom={2}
-        >
+        <p className="hero-rise mx-auto mt-6 max-w-2xl text-balance text-[17px] leading-[1.55] text-ink-200 [text-shadow:0_2px_16px_rgb(var(--color-void) / 0.85)] md:mt-7 md:text-xl" style={{ '--i': 2 } as CSSProperties}>
           We make videos that get your business noticed, websites that turn visitors into
           enquiries, and systems that save every lead and follow up on time. SheetFlow
           connects it all, so you can focus on running your business.
-        </motion.p>
+        </p>
 
-        <motion.div
-          className="mt-10 flex flex-col items-center gap-3 sm:flex-row"
-          initial="hidden"
-          animate="show"
-          variants={reveal}
-          custom={3}
-        >
+        <div className="hero-rise mt-10 flex flex-col items-center gap-3 sm:flex-row" style={{ '--i': 3 } as CSSProperties}>
           <Magnetic strength={10} inner={1.6}>
             <span className="relative inline-flex">
               <Button
@@ -281,18 +253,12 @@ export function Hero() {
               See our work
             </Button>
           </Magnetic>
-        </motion.div>
+        </div>
 
-        <motion.div
-          className="mt-8 flex items-center gap-2 text-[12px] text-ink-400"
-          initial="hidden"
-          animate="show"
-          variants={reveal}
-          custom={4}
-        >
+        <div className="hero-rise mt-8 flex items-center gap-2 text-[12px] text-ink-400" style={{ '--i': 4 } as CSSProperties}>
           <span className="h-1.5 w-1.5 rounded-full bg-signal-success animate-pulse-live" />
           Just connect with us. Don&rsquo;t worry about the tech: we&rsquo;ll map it out together.
-        </motion.div>
+        </div>
 
         {/* Trust strip — renders only for logos with granted permission. */}
         {logos.length > 0 && (

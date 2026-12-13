@@ -5758,3 +5758,30 @@
     color: rgb(var(--color-text-tertiary));
   }
 }
+
+/* Hero entrance (2026-12-13). CSS rather than Framer Motion so the hero copy and
+   its buttons are visible before (and without) JavaScript: the server-rendered
+   HTML used to carry opacity 0 until hydration, so a slow phone showed an empty
+   hero and axe intermittently measured the CTAs mid-fade. Transform and opacity
+   only (no blur filter); reduced motion shows everything at once. */
+@layer components {
+  .hero-rise {
+    animation: hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(0.2s + var(--i, 0) * 0.12s);
+  }
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(32px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-rise {
+      animation: none;
+    }
+  }
+}
