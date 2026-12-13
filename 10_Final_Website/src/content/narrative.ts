@@ -65,15 +65,14 @@ export interface Beat {
 
 const ARC: Beat[] = [
   { id: 'hero', tier: 'full', tone: 'accent' },
-  // 2026-12-12: what SheetFlow does comes straight after the promise, then the
-  // old way vs the SheetFlow way. Both are read before any machinery.
-  { id: 'services-overview', mark: '01', tier: 'quiet', tone: 'accent' },
-  // RC13: the week before SheetFlow, then the week after. Reworked 2026-12-12
-  // into the business-wide comparison (CompareWays).
-  { id: 'shift', mark: '02', tier: 'standard', tone: 'dual' },
+  // 2026-12-13: the founder's story order. Problem (the old way vs the
+  // SheetFlow way), then the transformation shown as one enquiry's night, then
+  // the system that does it, then the services that package it.
+  { id: 'shift', mark: '01', tier: 'standard', tone: 'dual' },
+  { id: 'how-it-works', mark: '02', tier: 'standard', tone: 'dual', grid: true },
   { id: 'workflows', mark: '03', tier: 'standard', tone: 'accent', grid: true },
   { id: 'integrations', mark: '04', tier: 'quiet', tone: 'accent' },
-  { id: 'how-it-works', mark: '05', tier: 'standard', tone: 'dual', grid: true },
+  { id: 'services-overview', mark: '05', tier: 'quiet', tone: 'accent' },
   { id: 'customers', mark: '06', tier: 'quiet', tone: 'accent' },
   { id: 'build', mark: '07', tier: 'standard', tone: 'accent' },
   { id: 'reports', mark: '08', tier: 'quiet', tone: 'accent' },

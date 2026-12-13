@@ -84,14 +84,16 @@ export default function HomePage() {
           the layout: a sub-page needs its own WebPage and its own questions. */}
       <JsonLd graph={homeGraph()} />
 
+      {/* 2026-12-13, the founder's story order: Hook → Problem →
+          Transformation → System → Services → Proof → Conversion. */}
       <Hero />
       <CapabilityTicker />
-      <ServicesOverview />
       <CompareWays />
+      <EnquiryStory />
 
       <AutomationUniverse />
       <AIInfrastructure />
-      <EnquiryStory />
+      <ServicesOverview />
 
       {/* Narrowed here, on the server, and kept that way now the section is no
           longer a client component: `/work`'s corpus is 100 kB of prose and
