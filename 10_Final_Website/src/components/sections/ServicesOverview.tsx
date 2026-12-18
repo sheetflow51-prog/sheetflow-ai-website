@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowUpRight, CalendarDays, Clapperboard, Globe, Network, Target, Workflow } from 'lucide-react';
+import { ArrowUpRight, CalendarDays, Clapperboard, Globe, Music, Network, Target, Workflow } from 'lucide-react';
 import { Chapter } from '@/components/vos';
 import { beat } from '@/content/narrative';
 import { growthServices } from '@/content/growth-services';
@@ -17,6 +17,7 @@ import { growthServices } from '@/content/growth-services';
 
 const ICONS = {
   'ai-video-production': Clapperboard,
+  'audio-production': Music,
   'ai-automation': Workflow,
   'content-growth': CalendarDays,
   websites: Globe,
@@ -27,6 +28,7 @@ const ICONS = {
 /** One sentence each, readable by a 12-year-old. */
 const PLAIN: Record<string, string> = {
   'ai-video-production': 'Founder films, ads, Reels and Shorts that show people what you do.',
+  'audio-production': 'Your recording edited, mixed and mastered. The music and its rights stay yours.',
   'ai-automation': 'Enquiries saved, records updated and follow-ups sent, without the copying.',
   'content-growth': 'One plan, one calendar, posts ready for every platform. You approve each one.',
   websites: 'A fast website that explains your services and saves every enquiry.',

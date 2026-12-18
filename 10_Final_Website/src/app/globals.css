@@ -1618,23 +1618,70 @@
     stroke-width: 1;
   }
 
-  /* One short dash on that same circle, rotating. This is the diagram's
-     slowest movement and the only one that reads as orbital rather than as
-     traffic; a solid ring rotating would be invisible, being symmetric. */
-  .universe-orbit-trace {
-    fill: none;
-    stroke: rgb(var(--color-accent-light) / 0.5);
-    stroke-width: 1.25;
-    stroke-linecap: round;
-    stroke-dasharray: 74 2088;
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: universe-orbit 44s linear infinite;
+  /* The traveller (C1, 2026-12-16): the green enquiry from the night scene,
+     riding the orbit. It took the place of the rotating dash, which was the
+     diagram's one orbital movement, so the continuous-motion count stays at
+     three. Upright (`offset-rotate: 0deg`): it is a character, not an arrow.
+     Hidden where `offset-path` is unsupported, because a group parked at the
+     SVG origin would sit in the diagram's corner. */
+  .universe-traveller {
+    display: none;
   }
 
+  @supports (offset-path: path('M 0 0')) {
+    .universe-traveller {
+      display: inline;
+      offset-rotate: 0deg;
+      offset-distance: 8.33%;
+      filter: drop-shadow(0 4px 10px rgb(37 211 102 / 0.35));
+      animation: universe-orbit 36s linear infinite;
+    }
+  }
+
+  /* Six stations, one every 16.67%. The plates are translucent, so the
+     traveller fades out as it enters a station and back in as it leaves:
+     it passes *through* each step instead of smearing across its icon.
+     Opacity is keyed separately from `offset-distance`, which runs linearly
+     from the first frame to the last. */
   @keyframes universe-orbit {
+    0%,
+    16.67%,
+    33.33%,
+    50%,
+    66.67%,
+    83.33%,
+    100% {
+      opacity: 0;
+    }
+    4.00%,
+    12.67% {
+      opacity: 1;
+    }
+    20.67%,
+    29.33% {
+      opacity: 1;
+    }
+    37.33%,
+    46.00% {
+      opacity: 1;
+    }
+    54.00%,
+    62.67% {
+      opacity: 1;
+    }
+    70.67%,
+    79.33% {
+      opacity: 1;
+    }
+    87.33%,
+    96.00% {
+      opacity: 1;
+    }
+    from {
+      offset-distance: 0%;
+    }
     to {
-      transform: rotate(360deg);
+      offset-distance: 100%;
     }
   }
 
@@ -3859,7 +3906,6 @@
      `MOTION_INVENTORY.md` § 7. Any staggered animation added here inherits it. */
   @media (prefers-reduced-motion: reduce) {
     .universe-signal,
-    .universe-orbit-trace,
     .universe-pulse,
     .glyph-panel .glyph-link::after,
     .glyph-rail .glyph-link::after,
@@ -3871,6 +3917,13 @@
 
     .border-beam::before,
     .infra-hub::before {
+      animation: none;
+    }
+
+    /* The traveller is the one piece of continuity with the night scene, so
+       it is kept, parked between the first two stations (8.33% = half of one
+       sixth of the orbit), rather than removed with the other motion. */
+    .universe-traveller {
       animation: none;
     }
 

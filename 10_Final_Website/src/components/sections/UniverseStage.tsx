@@ -90,7 +90,8 @@ import {
  *
  * Continuous motion is capped at three simultaneous animations
  * (`VISUAL_DNA.md` § 2), and all three are transform/opacity only:
- * the travelling signals, the core pulse, and the dashed orbit trace. Per-node
+ * the travelling signals, the core pulse, and the enquiry character riding
+ * the orbit (C1; it replaced a rotating dash). Per-node
  * "breathing" was designed and cut — it would have been a fourth, running on
  * six elements, for an effect no reader can name.
  *
@@ -124,20 +125,22 @@ interface Automation {
 /**
  * The six automations, **in lifecycle order** — see the file header.
  *
- * `title`, `body` and `impact` are carried over verbatim from the RC3 array:
- * every one of those strings is already published and already reviewed, so
- * nothing here needs content sign-off and the diagram cannot drift out of
- * agreement with the page it sits on. `flow` and `steps` are new, and are
- * strictly *mechanism* — what the automation does, in order. Neither carries a
- * metric, a customer or an outcome claim, because this file is not a place
- * where evidence can be introduced.
+ * C1 (2026-12-16) rewrote `body`, `impact` and two `steps` lists. The RC3
+ * strings carried claims nobody had measured ("Reply in under 60s", "Zero data
+ * entry", "Get paid sooner"), named CRMs SheetFlow has not integrated
+ * (HubSpot, Pipedrive, GoHighLevel) and promised an AI WhatsApp assistant that
+ * is not built. Every string is now *mechanism or rule*: what the automation
+ * does and the limit it works within. `impact` became the rule a reader can
+ * hold us to, not an outcome. The wording follows `/services/ai-automation`
+ * (`content/growth-services.ts`) so the two pages cannot disagree. Nothing in
+ * this file is evidence; proof lives in `content/work.ts`.
  */
 const AUTOMATIONS: Automation[] = [
   {
     id: 'lead-alerts',
     title: 'Missed Lead Alerts',
-    body: 'Instant notifications the moment a lead comes in — so nothing waits 24 hours for a reply.',
-    impact: 'Reply in under 60s',
+    body: 'The moment an enquiry arrives it is saved with where it came from, and you get an alert on your phone.',
+    impact: 'Saved first, then you are told',
     flow: 'Enquiry → Alert',
     steps: ['Enquiry lands', 'Source identified', 'Owner alerted', 'Clock starts'],
     Icon: BellRing,
@@ -147,10 +150,10 @@ const AUTOMATIONS: Automation[] = [
   {
     id: 'whatsapp',
     title: 'WhatsApp Follow-Ups',
-    body: 'An AI assistant that answers questions, qualifies leads, and books calls on WhatsApp — 24/7.',
-    impact: 'Always on, always polite',
+    body: 'Follow-ups through the official WhatsApp Business Platform, in wording you approve, only to people who contacted you or opted in.',
+    impact: 'A STOP reply always wins',
     flow: 'Lead → Message',
-    steps: ['Lead detected', 'AI qualifies', 'WhatsApp sent', 'CRM updated'],
+    steps: ['Lead saved', 'Approved message chosen', 'WhatsApp sent', 'Reply logged'],
     Icon: MessageCircle,
     tint: 'text-signal-success',
     dot: 'bg-signal-success',
@@ -158,8 +161,8 @@ const AUTOMATIONS: Automation[] = [
   {
     id: 'booking',
     title: 'Appointment Booking',
-    body: 'A self-serve booking flow that syncs to your calendar and CRM. No back-and-forth.',
-    impact: 'Calendar fills itself',
+    body: 'A booking link that checks your calendar, holds the slot and sends both of you a confirmation.',
+    impact: 'No back-and-forth to find a time',
     flow: 'Intent → Booked',
     steps: ['Slot requested', 'Calendar checked', 'Booking held', 'Confirmations sent'],
     Icon: CalendarCheck,
@@ -169,8 +172,8 @@ const AUTOMATIONS: Automation[] = [
   {
     id: 'crm-sync',
     title: 'CRM Auto-Updates',
-    body: 'Forms, calls and chats flow into HubSpot, Pipedrive or GoHighLevel automatically. No manual entry.',
-    impact: 'Zero data entry',
+    body: 'Details from forms, calls and chats are written into your CRM or Google Sheet, so nobody re-types them.',
+    impact: 'One record per customer',
     flow: 'Contact → Record',
     steps: ['Form or call ends', 'Fields mapped', 'Record written', 'Duplicates merged'],
     Icon: RefreshCw,
@@ -180,8 +183,8 @@ const AUTOMATIONS: Automation[] = [
   {
     id: 'invoices',
     title: 'Invoice Reminders',
-    body: 'Polite, automated nudges that get invoices paid faster — without you chasing clients.',
-    impact: 'Get paid sooner',
+    body: 'Polite reminders that go out on the dates you set, in wording you approve, so you are not the one chasing.',
+    impact: 'On the dates you choose',
     flow: 'Due → Reminder',
     steps: ['Invoice issued', 'Due date watched', 'Nudge sent', 'Payment matched'],
     Icon: Receipt,
@@ -191,10 +194,10 @@ const AUTOMATIONS: Automation[] = [
   {
     id: 'reports',
     title: 'Daily Business Reports',
-    body: 'A clean morning email with leads, bookings, revenue and what needs your attention today.',
-    impact: 'Clarity by 9am',
+    body: 'A short morning email with new enquiries, bookings and what needs your attention today.',
+    impact: 'One email, at the time you pick',
     flow: 'Activity → Digest',
-    steps: ['Day closes', 'Sources collected', 'Digest composed', 'Inbox by 9am'],
+    steps: ['Day closes', 'Sources collected', 'Digest composed', 'Sent each morning'],
     Icon: BarChart3,
     tint: 'text-accent-bright',
     dot: 'bg-accent-bright',
@@ -298,6 +301,21 @@ const NODES: Node[] = AUTOMATIONS.map((_, i) => {
 
 /* ------------------------------------------------------------------ */
 
+/**
+ * The orbit as a path, for the traveller's `offset-path`. It starts on the
+ * first node (Missed Lead Alerts, `ANGLE_0`) and runs clockwise in two half
+ * arcs, so 0% is the first station and each further station is another 1/6.
+ */
+const ORBIT_PATH = (() => {
+  const rad = (ANGLE_0 * Math.PI) / 180;
+  const ax = CENTRE.x + ORBIT_R * Math.cos(rad);
+  const ay = CENTRE.y + ORBIT_R * Math.sin(rad);
+  const bx = 2 * CENTRE.x - ax;
+  const by = 2 * CENTRE.y - ay;
+  const arc = `A ${ORBIT_R} ${ORBIT_R} 0 1 1`;
+  return `M ${r1(ax)} ${r1(ay)} ${arc} ${r1(bx)} ${r1(by)} ${arc} ${r1(ax)} ${r1(ay)}`;
+})();
+
 export function UniverseStage() {
   const [active, setActive] = useState(0);
   /**
@@ -376,7 +394,6 @@ export function UniverseStage() {
               the diagram's slowest movement and the only one that reads as
               orbital rather than as traffic. */}
           <circle className="universe-orbit" cx={CENTRE.x} cy={CENTRE.y} r={ORBIT_R} />
-          <circle className="universe-orbit-trace" cx={CENTRE.x} cy={CENTRE.y} r={ORBIT_R} />
 
           {/* Connectors. The lit copy is a third path over the resting pair, so
               activating a node changes opacity only — no geometry is recomputed
@@ -448,6 +465,25 @@ export function UniverseStage() {
               }
             />
           ))}
+
+          {/* The traveller: the green enquiry from the night scene above
+              (`EnquiryStory`), riding the orbit clockwise from Missed Lead
+              Alerts through every stage. It replaced the rotating dash, so the
+              diagram's continuous motion stays at three (VISUAL_DNA.md § 2).
+              Drawn after the signals so it passes over them, and under the
+              node buttons, so it goes *through* each station. */}
+          <g className="universe-traveller" style={{ offsetPath: `path("${ORBIT_PATH}")` }}>
+            <g transform="scale(0.42)">
+              <path d="M-24 34 L-34 52 L-8 36 Z" fill="#128C4A" />
+              <rect x="-58" y="-36" width="116" height="72" rx="26" fill="#25D366" />
+              <ellipse cx="-30" cy="-22" rx="20" ry="7" fill="#fff" opacity="0.25" />
+              <ellipse cx="-17" cy="-2" rx="7" ry="9" fill="#fff" />
+              <ellipse cx="17" cy="-2" rx="7" ry="9" fill="#fff" />
+              <circle cx="-15" cy="0" r="4" fill="#0f1117" />
+              <circle cx="19" cy="0" r="4" fill="#0f1117" />
+              <path d="M-8 16 Q0 22 8 16" stroke="#0f1117" strokeWidth="3" fill="none" strokeLinecap="round" />
+            </g>
+          </g>
         </svg>
 
         {/* The single source of meaning. Absolutely positioned onto the orbit

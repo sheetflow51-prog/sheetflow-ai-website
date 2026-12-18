@@ -56,6 +56,11 @@ export const growthServices: ServicePage[] = [
         detail:
           'The main film is cut into 9:16 Reels and Shorts and 4:5 feed videos, each with captions, a hook, a thumbnail and a clear next step.',
       },
+      {
+        title: 'Send raw footage, get a publishing system',
+        detail:
+          'Already filming? Send us the raw footage. We edit long-form and short-form versions, add subtitles and thumbnails, place each piece on a content calendar you approve, and prepare it for YouTube, Instagram, LinkedIn and Facebook. Nothing is posted without your approval, and each post is checked afterwards against the platform’s own numbers.',
+      },
     ],
     integrations: [],
     faqs: [
@@ -79,6 +84,67 @@ export const growthServices: ServicePage[] = [
       },
     ],
     related: ['content-growth', 'websites'],
+  },
+  {
+    slug: 'audio-production',
+    name: 'AI-Assisted Music & Audio Production',
+    serviceType: 'Music mixing, mastering and audio production',
+    shortLabel: 'Audio',
+    metaTitle: 'Music mixing, mastering and audio production with AI-assisted tools',
+    metaDescription:
+      'Creative direction, arrangement support, audio editing, vocal processing, mixing and mastering for artists, creators and brands. AI-assisted tools speed up the technical work; the music and its rights stay yours.',
+    kicker: 'Music & audio',
+    headline: 'Your song, finished properly.',
+    lede: 'We help artists, creators and brands take a recording from rough to release-ready: creative direction, arrangement support, editing, vocal processing, mixing and mastering. AI-assisted tools handle the slow technical work; people make every creative call.',
+    symptoms: [
+      'The song is written and recorded, but it does not yet sound like the songs you hear on streaming platforms.',
+      'Vocals, timing and levels need work, and nobody on the project has the time or the tools.',
+      'Files, versions and feedback are scattered across chats, so nobody is sure which mix is the latest.',
+    ],
+    steps: [
+      {
+        title: 'Creative direction first',
+        detail:
+          'We listen to your recording and your references, and agree the sound you want before touching anything.',
+      },
+      {
+        title: 'Arrangement, editing and vocals',
+        detail:
+          'Arrangement suggestions, timing and noise clean-up, vocal tuning, harmonies and layering. AI-assisted tools help with editing and clean-up; they do not write or perform your music.',
+      },
+      {
+        title: 'Mixing and mastering',
+        detail:
+          'Each part is balanced into one mix, revised with your feedback, then mastered to the loudness that streaming platforms expect.',
+      },
+      {
+        title: 'Quality check and delivery',
+        detail:
+          'A final listen on several systems, a loudness check, then the master and stems delivered with a short record of every version, so you always know which file is final.',
+      },
+    ],
+    integrations: [],
+    faqs: [
+      {
+        id: 'faq-audio-ai',
+        question: 'Does AI make the music?',
+        answer:
+          'No. The composition, lyrics and performance stay yours. We use AI-assisted tools for technical work such as clean-up, separation and editing, and people make every creative decision.',
+      },
+      {
+        id: 'faq-audio-rights',
+        question: 'Who owns the song after mixing and mastering?',
+        answer:
+          'You do. Mixing and mastering is a service on your work; it gives us no ownership of the composition, the lyrics or the recording, and we never publish your music or credit without your written permission.',
+      },
+      {
+        id: 'faq-audio-what-to-send',
+        question: 'What do I need to send for mixing?',
+        answer:
+          'The separate tracks (stems) of your recording as WAV files, a rough mix if you have one, and two or three reference songs whose sound you like. We will tell you if anything is missing before work starts.',
+      },
+    ],
+    related: ['ai-video-production', 'content-growth'],
   },
   {
     slug: 'ai-automation',

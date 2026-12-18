@@ -53,7 +53,7 @@ export default function ServicesIndexPage() {
               Everything your growth needs, connected.
             </h1>
             <p className="mt-7 max-w-2xl text-[17px] leading-relaxed text-ink-200 text-pretty md:text-[19px]">
-              The first six are the growth services; the rest are the automation building blocks
+              The first seven are the growth services; the rest are the automation building blocks
               they are made of. Everything is built inside the accounts you already own, so each
               part works on its own and connects to the others when you are ready.
             </p>

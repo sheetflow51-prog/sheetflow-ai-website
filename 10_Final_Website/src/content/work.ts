@@ -307,7 +307,7 @@ export interface WorkProject {
 
 /**
  * Array order is the render order of `/work`, and it is grouped by evidence
- * kind: **client (3) → demonstration (2) → internal (5).**
+ * kind: **client (3) → demonstration (2) → internal (6).**
  *
  * This is not alphabetical or chronological, and it is not arbitrary.
  *
@@ -1606,6 +1606,132 @@ export const projects: WorkProject[] = [
     ],
     related: ['whatsapp-accounting-os', 'wpc-design-automation'],
     services: ['business-reports', 'invoice-reminders'],
+  },
+  {
+    slug: 'building-whats-next',
+    client: "Building What's Next",
+    sector: 'Founder film · AI-assisted video production',
+    location: 'SheetFlow internal build',
+    shortLabel: "Building What's Next",
+    metaTitle: "Building What's Next — SheetFlow's founder film, directed and produced in-house",
+    metaDescription:
+      "A SheetFlow internal project: a 2 minute 46 second founder film about turning AI into practical business systems, scripted, voiced, edited and mastered in-house with real footage and AI-assisted tooling.",
+    kicker: 'Founder film · Internal build',
+    headline: 'A film about building, made the way we build.',
+    lede: "Building What's Next is SheetFlow's founder film. It is not a client project and claims no client result. It is the clearest way we have to show how we work: start with the question, lock the story before the visuals, and keep refining until it holds up.",
+    evidence: {
+      kind: 'internal',
+      reason:
+        'This is our own film, not a commissioned engagement. The client work glimpsed on screen is anonymised, and some backgrounds are AI-generated while every interface shown is real. The film is linked here once it is published.',
+      artifacts: [
+        {
+          name: 'SHEETFLOW_V14d_MASTER.mp4',
+          detail:
+            'The final master, verified on 2026-12-18: H.264 at 1920×1080 and 60 fps, AAC stereo at 48 kHz, 2:45.7 long, loudness −14.1 LUFS, decoded end to end with zero errors.',
+        },
+        {
+          name: 'SHEETFLOW_V14d_MASTER.srt',
+          detail: 'English subtitles: 59 timed cues covering the full narration.',
+        },
+        {
+          name: 'v14d_shorts_preview/ — six cut-downs',
+          detail:
+            'Six vertical 1080×1920 shorts of 20 to 36 seconds, two of them also in 4:5, each with its own cover image, all cut from the same master.',
+        },
+      ],
+    },
+    brief: [
+      'A founder story has to be honest about who did what, so the film makes no claim it cannot support.',
+      'Client work could appear only if nothing on screen identifies the client.',
+      'One film had to serve YouTube, LinkedIn, Facebook and vertical feeds without a separate production for each.',
+    ],
+    architecture: [
+      {
+        stage: 'Structure',
+        detail:
+          'The script was locked line by line before any visual work began, so the edit served the story rather than the other way round.',
+        nodes: ['Locked script', 'Storyboard', 'Chapter plan'],
+      },
+      {
+        stage: 'Record',
+        detail: "The narration is in the founder's own voice, and the footage is real, shot in his own room.",
+        nodes: ['Own voice', 'Real footage', 'Room tone'],
+      },
+      {
+        stage: 'Compose',
+        detail:
+          'Shots, screens and a drawn thread motif were assembled in a code-driven timeline, with AI-generated backgrounds used only where a real one could not be filmed.',
+        nodes: ['Code-driven edit', 'Thread motif', 'Anonymised screens'],
+      },
+      {
+        stage: 'Compile',
+        detail: 'The master was rendered at 60 fps, graded, mixed and loudness-normalised for streaming platforms.',
+        nodes: ['60 fps render', 'Grade', 'Mix to −14 LUFS'],
+      },
+      {
+        stage: 'Deliver',
+        detail:
+          'Checksums, a quality report, subtitles and six platform cut-downs were produced from the one master.',
+        nodes: ['SHA-256 checksums', 'QC report', 'Subtitles', 'Six shorts'],
+      },
+    ],
+    build: [
+      { label: 'Runtime', value: '2:45.7, seven chapters' },
+      { label: 'Master', value: 'H.264, 1920×1080, 60 fps; AAC 48 kHz stereo' },
+      { label: 'Loudness', value: '−14.1 LUFS integrated' },
+      { label: 'Timeline', value: 'Code-driven edit (Remotion) with FFmpeg for encoding and checks' },
+      { label: 'Cut-downs', value: 'Six vertical shorts (1080×1920) plus two 4:5 versions' },
+      { label: 'Iterations', value: 'Fourteen major versions before the approved final' },
+    ],
+    decisions: [
+      {
+        title: 'The story was locked before the visuals',
+        rationale:
+          'Changing the words after the edit exists means rebuilding the edit. Locking the script first made every later round a visual refinement rather than a rewrite.',
+        evidence: 'The narration and its 59 subtitle cues follow the locked script.',
+      },
+      {
+        title: 'Real voice and real footage, AI only where it helps',
+        rationale:
+          'A founder film read by a synthetic voice undermines the one thing it exists to show. AI was kept to backgrounds and is disclosed, while every interface on screen is real.',
+        evidence: "The film's own description states that some backgrounds are AI-generated and that the screens shown are real.",
+      },
+      {
+        title: 'Client work is anonymised, not omitted',
+        rationale:
+          'Showing real systems is more honest than mock-ups, but no client agreed to be named. Names, logos and domains were removed so the work can be shown without identifying anyone.',
+        evidence: 'The client material in the final master was reviewed frame by frame for names, logos and domains before approval.',
+      },
+      {
+        title: 'One master, many formats',
+        rationale:
+          'A separate edit for each platform multiplies the work and lets versions drift apart. Every cut-down is taken from the verified master, so they all say the same thing.',
+        evidence: 'Each short is a time window of the master; checksums for every final file are kept alongside it.',
+      },
+    ],
+    outcome: { disclosure: 'not-disclosed' },
+    faqs: [
+      {
+        id: 'bwn-what-it-is',
+        question: "What is Building What's Next?",
+        answer:
+          "SheetFlow's founder film: a 2 minute 46 second piece about how we turn AI into practical business systems, starting from the problem rather than the tool. It is our own project, not a client engagement.",
+      },
+      {
+        id: 'bwn-ai',
+        question: 'How was AI used in the film?',
+        answer:
+          "AI-assisted tooling supported the edit and generated some backgrounds, which the film discloses. The narration is in the founder's own voice, the footage is real, and every interface shown is real.",
+      },
+      {
+        id: 'bwn-results',
+        question: "What results has Building What's Next produced?",
+        answer:
+          'Not publicly disclosed. It is an internal film with no client behind it, and no audience or business figure has been measured against a stated method, so none is claimed.',
+      },
+    ],
+    related: ['wpc-design-automation', 'outbound-lead-engine'],
+    services: ['ai-video-production', 'content-growth'],
   },
 
 ];

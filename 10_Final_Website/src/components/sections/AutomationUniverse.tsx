@@ -30,6 +30,14 @@ import { UniverseStage } from './UniverseStage';
  * bundle in order that one `useState` could hold which node is lit. The
  * interactive diagram moved to `UniverseStage`; everything above it is now
  * server-rendered.
+ *
+ * ## What C1 changed (2026-12-16)
+ *
+ * The head claimed outcomes nobody had measured ("removes hours of manual work
+ * every week", "quietly run your business"). It now says what the systems do,
+ * in the same voice as the `/services/ai-automation` page, and opens as the
+ * sequel to the night scene (`EnquiryStory`) directly above it: the enquiry
+ * that was saved overnight is the one the reader now follows round the ring.
  */
 
 export function AutomationUniverse() {
@@ -45,11 +53,11 @@ export function AutomationUniverse() {
       kicker="What we automate"
       title={
         <>
-          Six automations that quietly{' '}
-          <span className="text-ink-300">run your business.</span>
+          The same enquiry,{' '}
+          <span className="text-ink-300">through the rest of your business.</span>
         </>
       }
-      description="Real systems for real businesses — not abstract AI. Each one removes hours of manual work every week and gives you back focus, customers, and revenue."
+      description="Saving the enquiry is the first of six automations. Each one runs the same steps in the same order inside the tools you already use, sends only wording you approve, and calls you in when a person should decide."
     >
       <UniverseStage />
 
