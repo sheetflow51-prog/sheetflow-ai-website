@@ -56,6 +56,12 @@ const OFFER_CATALOGUE = [
     serviceType: 'AI-assisted video production',
   },
   {
+    name: 'AI-Assisted Music & Audio Production',
+    description:
+      'Audio editing, vocal processing, mixing and mastering for artists, creators and brands. The music and its rights stay with the artist.',
+    serviceType: 'Music mixing, mastering and audio production',
+  },
+  {
     name: 'AI Automation',
     description:
       'Lead capture, CRM updates and approved WhatsApp and email follow-ups, built in the tools a business already owns.',
@@ -185,6 +191,7 @@ export const organizationNode: Node = {
     'CRM data synchronisation',
     'AI-assisted video production',
     'Video repurposing for Reels and Shorts',
+    'Music mixing and mastering',
     'Content calendars and social media distribution',
     'Lead generation websites and landing pages',
     'Sales pipeline automation',
