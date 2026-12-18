@@ -5,6 +5,7 @@ import { CompareWays } from '@/components/sections/CompareWays';
 import { AutomationUniverse } from '@/components/sections/AutomationUniverse';
 import { AIInfrastructure } from '@/components/sections/AIInfrastructure';
 import { EnquiryStory } from '@/components/sections/EnquiryStory';
+import { TransformationScene } from '@/components/sections/TransformationScene';
 import { CaseStudy } from '@/components/sections/CaseStudy';
 import { DigitalCraft } from '@/components/sections/DigitalCraft';
 import { AIDashboard } from '@/components/sections/AIDashboard';
@@ -90,6 +91,9 @@ export default function HomePage() {
       <CapabilityTicker />
       <CompareWays />
       <EnquiryStory />
+      {/* 2026-12-18: the earlier animated workflow loop, restored beside the
+          night scene with the original positioning line as its title. */}
+      <TransformationScene />
 
       <AutomationUniverse />
       <AIInfrastructure />

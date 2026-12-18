@@ -277,6 +277,12 @@ export interface WorkProject {
   /** On what basis this is published, and the proof behind it. */
   evidence: ProjectEvidence;
 
+  /**
+   * A film shown on the page (only SheetFlow's own work). Rendered only when
+   * `youtubeId` is non-empty, so the page never shows a player with nothing in it.
+   */
+  film?: { youtubeId: string; title: string; poster: string; duration: string };
+
   /** What the build had to solve, observable from the finished artifact. */
   brief: string[];
 
@@ -1619,6 +1625,14 @@ export const projects: WorkProject[] = [
     kicker: 'Founder film · Internal build',
     headline: 'A film about building, made the way we build.',
     lede: "Building What's Next is SheetFlow's founder film. It is not a client project and claims no client result. It is the clearest way we have to show how we work: start with the question, lock the story before the visuals, and keep refining until it holds up.",
+    // Set youtubeId once the approved master is on YouTube (2026-12-18: upload
+    // pending; the master is 160 MB, too large for the repository).
+    film: {
+      youtubeId: '',
+      title: "Building What's Next",
+      poster: '/posters/bwn-film-1280.webp',
+      duration: '2:46',
+    },
     evidence: {
       kind: 'internal',
       reason:

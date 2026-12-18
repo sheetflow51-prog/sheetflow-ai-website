@@ -70,16 +70,19 @@ const ARC: Beat[] = [
   // the system that does it, then the services that package it.
   { id: 'shift', mark: '01', tier: 'standard', tone: 'dual' },
   { id: 'how-it-works', mark: '02', tier: 'standard', tone: 'dual', grid: true },
-  { id: 'workflows', mark: '03', tier: 'standard', tone: 'accent', grid: true },
-  { id: 'integrations', mark: '04', tier: 'quiet', tone: 'accent' },
-  { id: 'services-overview', mark: '05', tier: 'quiet', tone: 'accent' },
-  { id: 'customers', mark: '06', tier: 'quiet', tone: 'accent' },
-  { id: 'build', mark: '07', tier: 'standard', tone: 'accent' },
-  { id: 'reports', mark: '08', tier: 'quiet', tone: 'accent' },
+  // 2026-12-18: the founder asked for the earlier animated workflow loop back,
+  // beside the night scene, carrying the original line as its title.
+  { id: 'flow', mark: '03', tier: 'standard', tone: 'dual' },
+  { id: 'workflows', mark: '04', tier: 'standard', tone: 'accent', grid: true },
+  { id: 'integrations', mark: '05', tier: 'quiet', tone: 'accent' },
+  { id: 'services-overview', mark: '06', tier: 'quiet', tone: 'accent' },
+  { id: 'customers', mark: '07', tier: 'quiet', tone: 'accent' },
+  { id: 'build', mark: '08', tier: 'standard', tone: 'accent' },
+  { id: 'reports', mark: '09', tier: 'quiet', tone: 'accent' },
   // The one gold-toned beat on the page. § 2: gold is the system having
   // worked — and the terms are where the visitor decides it has.
-  { id: 'pricing-beat', mark: '09', tier: 'standard', tone: 'gold' },
-  { id: 'faq', mark: '10', tier: 'quiet', tone: 'accent' },
+  { id: 'pricing-beat', mark: '10', tier: 'standard', tone: 'gold' },
+  { id: 'faq', mark: '11', tier: 'quiet', tone: 'accent' },
   { id: 'contact', tier: 'full', tone: 'dual' },
 ];
 

@@ -10,6 +10,7 @@ import { Brackets } from '@/components/signature/Brackets';
 import { Trace } from '@/components/signature/Trace';
 import { useAnalytics } from '@/lib/hooks/useAnalytics';
 import { prefersReducedMotion } from '@/lib/utils';
+import { SOCIALS } from '@/content/socials';
 import { EASE } from '@/lib/motion';
 import { beat } from '@/content/narrative';
 
@@ -245,6 +246,23 @@ export function FinalCTA() {
             <span>·</span>
             <span>Cancel any time</span>
           </motion.div>
+
+          <div className="mt-6 flex items-center justify-center gap-3" aria-label="SheetFlow on social media" role="group">
+            <span className="text-[12px] text-ink-400">Follow the work:</span>
+            {SOCIALS.filter((s) => !s.href.includes('x.com')).map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={s.label}
+                onClick={() => track('social_click', { network: s.label.replace('SheetFlow on ', '') })}
+                className="flex h-11 w-11 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-ink-300 transition-colors hover:border-accent/50 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                {s.icon}
+              </a>
+            ))}
+          </div>
         </Surface>
       </div>
     </section>

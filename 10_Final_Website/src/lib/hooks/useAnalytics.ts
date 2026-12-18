@@ -39,7 +39,9 @@ type EventName =
   // `booking_qualified` over `/book` views is the conversion rate we own.
   // Properties carry the two select answers, never the name or email:
   // attribution is not identity, and PII must not enter the analytics stream.
-  | 'booking_qualified';
+  | 'booking_qualified'
+  | 'social_click'          // A social profile link (property: network)
+  | 'video_play';           // Founder film played (property: page)
 
 type EventProperties = Record<string, string | number | boolean>;
 

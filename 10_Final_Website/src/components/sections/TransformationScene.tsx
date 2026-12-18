@@ -99,23 +99,23 @@ function Beams({ paths, dir, view, grad }: { paths: string[]; dir: 'row' | 'col'
 }
 
 export function TransformationScene() {
-  const { mark, tier, tone, grid } = beat('shift');
+  const { mark, tier, tone, grid } = beat('flow');
 
   return (
     <Chapter
-      id="shift"
+      id="flow"
       mark={mark}
       tier={tier}
       tone={tone}
       grid={grid}
-      kicker="Before and after"
+      kicker="What SheetFlow does"
       title={
         <>
-          Same enquiries.{' '}
-          <span className="text-ink-300">A different week.</span>
+          We automate the busywork{' '}
+          <span className="text-ink-300">running your business.</span>
         </>
       }
-      description="What changes when the follow-up stops depending on someone being awake, at their desk and remembering."
+      description="Same enquiries, a different week: the follow-up stops depending on someone being awake, at their desk and remembering."
     >
       <div className="flow chapter-stage">
         <input

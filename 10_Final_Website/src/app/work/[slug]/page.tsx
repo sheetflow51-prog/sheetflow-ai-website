@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/Button';
 import { SectionHandoff } from '@/components/signature/SectionHandoff';
 import { ArchitectureFlow } from '@/components/work/ArchitectureFlow';
 import { WorkflowGlyph } from '@/components/work/WorkflowGlyph';
+import { FilmEmbed } from '@/components/work/FilmEmbed';
 import {
   getProject,
   projects,
@@ -332,6 +333,15 @@ export default async function WorkProjectPage({
               {project.sector} · {project.location}
             </span>
           </div>
+
+          {project.film?.youtubeId && (
+            <FilmEmbed
+              youtubeId={project.film.youtubeId}
+              title={project.film.title}
+              poster={project.film.poster}
+              duration={project.film.duration}
+            />
+          )}
 
           {/* The disclosure sits above the screenshot, not below it: placed after
               the fold it would be technically present and practically invisible. */}
