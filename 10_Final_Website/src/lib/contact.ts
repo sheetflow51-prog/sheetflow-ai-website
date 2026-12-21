@@ -57,7 +57,7 @@ export const BOOKING_URL = 'https://calendly.com/sheetflow51/free-automation-aud
  * Matches the same pattern already proven on SheetFlow's own client work
  * (see Demo Website/n8n-dental-booking-workflow.json).
  */
-export const WHATSAPP_NUMBER = '919756072538';
+export const WHATSAPP_NUMBER = '919756072438';
 
 const SESSION_MESSAGE =
   "Hi, I'd like to book a free 20-minute discovery & help session for my business.";
