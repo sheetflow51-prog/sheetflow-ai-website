@@ -148,7 +148,7 @@ export const organizationNode: Node = {
   sameAs: [
     'https://x.com/sheetflow51',
     'https://www.instagram.com/sheetflow51',
-    'https://www.linkedin.com/in/sheet-flow-1173563a7',
+    'https://www.linkedin.com/in/yashu-sharma-79b963177/',
     // GitHub removed in D39: the profile's public repositories are named after
     // former clients. Restore once they are private or renamed.
   ],
